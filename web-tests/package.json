@@ -1,0 +1,6 @@
+{
+  "name": "web-tests",
+  "private": true,
+  "scripts": { "test": "playwright test", "typecheck": "tsc --noEmit", "report": "playwright show-report" },
+  "devDependencies": { "@playwright/test": "1.63.0", "@types/node": "^22.0.0", "typescript": "^5.6.0" }
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Room Booking</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <header><h1>Room Booking</h1><button id="signout" hidden>Sign out</button></header>
+  <p id="message" role="alert"></p>
+  <form id="login">
+    <h2>Sign in</h2>
+    <label>Username <input name="username" autocomplete="username" required></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+    <button>Sign in</button>
+  </form>
+  <section id="home" hidden>
+    <form id="book">
+      <h2>Book a room</h2>
+      <label>Room <select name="roomId"></select></label>
+      <label>Date <input name="date" type="date" required></label>
+      <label>Start <input name="start" type="time" value="09:00" required></label>
+      <label>End <input name="end" type="time" value="10:00" required></label>
+      <label>Attendees <input name="attendees" type="number" value="2" required></label>
+      <button>Book room</button>
+    </form>
+    <h2 id="mine">My bookings</h2>
+    <ul id="list" aria-labelledby="mine"></ul>
+    <p id="empty">No bookings yet</p>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
