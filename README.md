@@ -48,7 +48,7 @@ dotnet test api-tests
 | Area | Tests | What they check |
 |---|---|---|
 | Auth | 11 | Wrong password, password length boundary (7/8 chars), duplicate username, blank/whitespace username (empty + spaces), nonexistent user, whitespace-trimmed username is duplicate, unauthenticated booking/cancel/list |
-| Booking rules | 5+6+4+2+1 | Opening hours boundary (5), capacity boundary (4), overlap with edge-touching (6), bad dates (2), invalid time format (1) |
+| Booking rules | 18 | Opening hours boundary, capacity boundary, overlap with edge-touching, bad dates, invalid time format |
 | Booking lifecycle | 5 | Save and retrieve, cancel removes it, cancel frees the slot, same time in different rooms, returned in chronological order |
 | Isolation | 2 | User can't see another's bookings, user can't cancel another's booking (booking survives) |
 
