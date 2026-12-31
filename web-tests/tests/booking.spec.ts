@@ -31,6 +31,20 @@ test.describe('Booking a room', () => {
     await expect(bookingPage.bookings).toHaveCount(1);
   });
 
+  test('room dropdown shows capacity', async ({ page, bookingPage, room }) => {
+    await page.getByLabel('Room').selectOption(room.id);
+    const option = page.getByRole('combobox', { name: 'Room' }).getByRole('option', { selected: true });
+    await expect(option).toContainText(`up to ${room.capacity}`);
+  });
+
+  test('multiple bookings are all visible', async ({ bookingPage, room }) => {
+    await bookingPage.book({ roomId: room.id, date: tomorrow, start: '09:00', end: '10:00', attendees: 2 });
+    await bookingPage.book({ roomId: room.id, date: tomorrow, start: '10:00', end: '11:00', attendees: 1 });
+    await expect(bookingPage.bookings).toHaveCount(2);
+    await expect(bookingPage.bookings.nth(0)).toContainText('09:00');
+    await expect(bookingPage.bookings.nth(1)).toContainText('10:00');
+  });
+
   const invalid = [
     { name: 'end before start', change: { start: '10:00', end: '09:00' }, error: 'End must be after start' },
     { name: 'too many people', change: { attendees: 5 }, error: 'Room holds 4 people' },
