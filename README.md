@@ -43,14 +43,14 @@ dotnet test api-tests
 | Booking | 6 | Empty list, create booking, cancel and rebook, overlap rejected, room capacity in dropdown, multiple bookings visible |
 | Validation UI | 4 | End before start, too many people, past date, outside opening hours — each shows the right error message |
 
-### API tests (35 · C# / .NET 10 + NUnit)
+### API tests (36 · C# / .NET 10 + NUnit)
 
 | Area | Tests | What they check |
 |---|---|---|
 | Auth | 11 | Wrong password, password length boundary (7/8 chars), duplicate username, blank/whitespace username (empty + spaces), nonexistent user, whitespace-trimmed username is duplicate, unauthenticated booking/cancel/list |
-| Booking rules | 5+6+4+2 | Opening hours boundary (5), capacity boundary (4), overlap with edge-touching (6), bad dates (2) |
+| Booking rules | 5+6+4+2+1 | Opening hours boundary (5), capacity boundary (4), overlap with edge-touching (6), bad dates (2), invalid time format (1) |
 | Booking lifecycle | 5 | Save and retrieve, cancel removes it, cancel frees the slot, same time in different rooms, returned in chronological order |
-| Isolation | 2 | User can't see another's bookings, user can't cancel another's booking |
+| Isolation | 2 | User can't see another's bookings, user can't cancel another's booking (booking survives) |
 
 ## Design choices
 

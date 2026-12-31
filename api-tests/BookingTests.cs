@@ -114,6 +114,17 @@ public class BookingTests
         var response = await otherUser.Cancel(booking.Id);
 
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+
+        var mine = await (await _api.GetBookings()).Content.ReadFromJsonAsync<Booking[]>();
+        Assert.That(mine!.Select(b => b.Id), Does.Contain(booking.Id));
+    }
+
+    [Test]
+    public async Task Book_WithInvalidTimeFormat_Returns400()
+    {
+        var response = await _api.Book(Request(start: "25:00", end: "26:00"));
+
+        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
     }
 
     [Test]
