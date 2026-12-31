@@ -51,4 +51,25 @@ public class AuthTests
 
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.Unauthorized));
     }
+
+    [TestCase("")]
+    [TestCase("   ")]
+    public async Task Register_WithBlankUsername_Returns400(string username)
+    {
+        using var api = new ApiClient();
+
+        var response = await api.Register(username, "Passw0rd!");
+
+        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+    }
+
+    [Test]
+    public async Task Login_WithNonexistentUser_Returns401()
+    {
+        using var api = new ApiClient();
+
+        var response = await api.Login($"nobody-{Guid.NewGuid()}", "Passw0rd!");
+
+        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.Unauthorized));
+    }
 }
