@@ -132,4 +132,28 @@ public class BookingTests
         Assert.That(theirs!.Length, Is.EqualTo(1));
         Assert.That(mine[0].Id, Is.Not.EqualTo(theirs[0].Id));
     }
+
+    [Test]
+    public async Task Cancel_FreesTheSlotForRebooking()
+    {
+        var request = Request();
+        var booking = await BookOk(request);
+
+        await _api.Cancel(booking.Id);
+        var rebookResponse = await _api.Book(request);
+
+        Assert.That(rebookResponse.StatusCode, Is.EqualTo(HttpStatusCode.Created));
+    }
+
+    [Test]
+    public async Task Book_SameTimeInDifferentRooms_Succeeds()
+    {
+        var secondRoom = await _api.CreateRoom(capacity: 6);
+        var tomorrow = DateTime.UtcNow.AddDays(1).ToString("yyyy-MM-dd");
+        await BookOk(Request());
+
+        var response = await _api.Book(new BookingRequest(secondRoom.Id, tomorrow, "09:00", "10:00", 2));
+
+        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.Created));
+    }
 }
