@@ -39,6 +39,7 @@ test.describe('Booking a room', () => {
 
   test('multiple bookings are all visible', async ({ bookingPage, room }) => {
     await bookingPage.book({ roomId: room.id, date: tomorrow, start: '09:00', end: '10:00', attendees: 2 });
+    await expect(bookingPage.bookings).toHaveCount(1);
     await bookingPage.book({ roomId: room.id, date: tomorrow, start: '10:00', end: '11:00', attendees: 1 });
     await expect(bookingPage.bookings).toHaveCount(2);
     await expect(bookingPage.bookings.nth(0)).toContainText('09:00');
