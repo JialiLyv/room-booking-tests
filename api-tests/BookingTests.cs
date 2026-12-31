@@ -134,6 +134,20 @@ public class BookingTests
     }
 
     [Test]
+    public async Task GetBookings_ReturnedInChronologicalOrder()
+    {
+        await BookOk(Request("14:00", "15:00"));
+        await BookOk(Request("09:00", "10:00"));
+        await BookOk(Request("11:00", "12:00"));
+
+        var bookings = await (await _api.GetBookings()).Content.ReadFromJsonAsync<Booking[]>();
+
+        Assert.That(bookings![0].Start, Is.EqualTo("09:00"));
+        Assert.That(bookings[1].Start, Is.EqualTo("11:00"));
+        Assert.That(bookings[2].Start, Is.EqualTo("14:00"));
+    }
+
+    [Test]
     public async Task Cancel_FreesTheSlotForRebooking()
     {
         var request = Request();
