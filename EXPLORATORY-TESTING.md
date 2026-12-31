@@ -6,7 +6,7 @@
 
 ## What I did
 
-I tested the app as a black box — no reading the source code, just using the API with `curl` and the web UI in a browser. I went through the booking form field by field and asked myself "what would happen if I put something weird in here?"
+I started by testing the app through the API with `curl` and the web UI in a browser. When I found something suspicious, I looked at the source to understand the root cause. I went through the booking form field by field and asked myself "what would happen if I put something weird in here?"
 
 Found 4 bugs. Fixed 2 of them, filed all of them as GitHub Issues.
 
@@ -51,7 +51,7 @@ Found 4 bugs. Fixed 2 of them, filed all of them as GitHub Issues.
 
 **What I found:** At midnight in Sydney, UTC is still the previous day. So a Sydney user could book a room for a date that's already yesterday for them, because the server thinks it's still "today."
 
-The gap is up to 12 hours for someone in New Zealand. That's half the working day where the server and user disagree on what date it is.
+The gap is up to 13 hours for someone in New Zealand during daylight saving (NZDT is UTC+13). More than half the working day where the server and user disagree on what date it is.
 
 **Bug:** → [Issue #5](https://github.com/JialiLyv/room-booking-tests/issues/5), still open.
 

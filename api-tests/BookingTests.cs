@@ -122,7 +122,7 @@ public class BookingTests
     [Test]
     public async Task Book_WithInvalidTimeFormat_Returns400()
     {
-        var response = await _api.Book(Request(start: "25:00", end: "26:00"));
+        var response = await _api.Book(Request(start: "09:60", end: "10:00"));
 
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
     }
