@@ -72,4 +72,36 @@ public class AuthTests
 
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.Unauthorized));
     }
+
+    [Test]
+    public async Task Register_TrimsWhitespace_SoTrailingSpaceIsDuplicate()
+    {
+        using var api = new ApiClient();
+        var username = $"user-{Guid.NewGuid()}";
+        await api.Register(username, "Passw0rd!");
+
+        var response = await api.Register($" {username} ", "Passw0rd!");
+
+        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.Conflict));
+    }
+
+    [Test]
+    public async Task CreateBooking_WithoutSignIn_Returns401()
+    {
+        using var api = new ApiClient();
+
+        var response = await api.Book(new BookingRequest("r1", "2099-01-01", "09:00", "10:00", 2));
+
+        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.Unauthorized));
+    }
+
+    [Test]
+    public async Task CancelBooking_WithoutSignIn_Returns401()
+    {
+        using var api = new ApiClient();
+
+        var response = await api.Cancel("nonexistent-id");
+
+        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.Unauthorized));
+    }
 }

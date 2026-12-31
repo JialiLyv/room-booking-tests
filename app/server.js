@@ -82,15 +82,17 @@ async function api(req, route) {
   if (key === 'GET /api/rooms') return [200, rooms];
 
   if (key === 'POST /api/users') {
-    const { username, password } = await readJson(req);
+    let { username, password } = await readJson(req);
     if (!isText(username)) throw new ApiError(400, 'Username is required');
+    username = username.trim();
     if (!isText(password) || password.length < 8) throw new ApiError(400, 'Password needs at least 8 characters');
     if (users.has(username)) throw new ApiError(409, 'Username is taken');
     users.set(username, password);
     return [201, { username }];
   }
   if (key === 'POST /api/login') {
-    const { username, password } = await readJson(req);
+    let { username, password } = await readJson(req);
+    if (isText(username)) username = username.trim();
     if (!isText(password) || users.get(username) !== password) throw new ApiError(401, 'Wrong username or password');
     const token = randomUUID();
     sessions.set(token, username);
@@ -98,7 +100,9 @@ async function api(req, route) {
   }
   if (key === 'GET /api/bookings') {
     const user = requireUser(req);
-    return [200, [...bookings.values()].filter((b) => b.user === user)];
+    const list = [...bookings.values()].filter((b) => b.user === user);
+    list.sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
+    return [200, list];
   }
   if (key === 'POST /api/bookings') {
     const user = requireUser(req);
