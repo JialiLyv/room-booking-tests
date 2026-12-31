@@ -47,7 +47,7 @@ Found 4 bugs. Fixed 2 of them, filed all of them as GitHub Issues.
 
 ### 4. Timezone confusion
 
-**Why:** I noticed the server uses `new Date().toISOString()` which is UTC. I'm often in Sydney (UTC+11). What does "today" mean for me vs the server?
+**Why:** While testing bug #3 (past-time booking), I noticed the error message said "Date is in the past" but only triggered for yesterday, not for earlier today. That made me wonder — what counts as "today"? If the server uses UTC and I'm in Sydney (UTC+11), we'd disagree on the date for 11 hours.
 
 **What I found:** At midnight in Sydney, UTC is still the previous day. So a Sydney user could book a room for a date that's already yesterday for them, because the server thinks it's still "today."
 
