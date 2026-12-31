@@ -49,6 +49,7 @@ test.describe('Booking a room', () => {
     { name: 'end before start', change: { start: '10:00', end: '09:00' }, error: 'End must be after start' },
     { name: 'too many people', change: { attendees: 5 }, error: 'Room holds 4 people' },
     { name: 'past date', change: { date: dayFromToday(-1) }, error: 'Date is in the past' },
+    { name: 'outside opening hours', change: { start: '07:00', end: '08:00' }, error: 'Rooms are open 08:00 to 18:00' },
   ];
   for (const { name, change, error } of invalid) {
     test(`shows an error for ${name}`, async ({ bookingPage, room }) => {
