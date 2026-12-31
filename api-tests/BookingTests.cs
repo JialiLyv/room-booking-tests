@@ -115,4 +115,21 @@ public class BookingTests
 
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
     }
+
+    [Test]
+    public async Task GetBookings_ReturnsOnlyOwnBookings()
+    {
+        await BookOk(Request());
+        using var otherUser = await ApiClient.SignedInAsNewUser();
+        var otherRoom = await otherUser.CreateRoom(capacity: 4);
+        var tomorrow = DateTime.UtcNow.AddDays(1).ToString("yyyy-MM-dd");
+        (await otherUser.Book(new BookingRequest(otherRoom.Id, tomorrow, "09:00", "10:00", 2))).EnsureSuccessStatusCode();
+
+        var mine = await (await _api.GetBookings()).Content.ReadFromJsonAsync<Booking[]>();
+        var theirs = await (await otherUser.GetBookings()).Content.ReadFromJsonAsync<Booking[]>();
+
+        Assert.That(mine!.Length, Is.EqualTo(1));
+        Assert.That(theirs!.Length, Is.EqualTo(1));
+        Assert.That(mine[0].Id, Is.Not.EqualTo(theirs[0].Id));
+    }
 }
